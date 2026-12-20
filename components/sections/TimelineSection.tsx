@@ -11,7 +11,9 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { motion, type Variants, AnimatePresence } from 'motion/react';
 import TiltedCard from '@/components/TiltedCard';
-import { Briefcase, ChevronDown, ChevronUp, FolderGit2, Github, Sparkles, Trophy } from 'lucide-react';
+import { Briefcase, ChevronDown, ChevronUp, FolderGit2, Sparkles, Trophy, type LucideIcon } from 'lucide-react';
+import type { IconType } from 'react-icons';
+import { SiGithub } from 'react-icons/si';
 
 interface EducationItem {
   logo: string;
@@ -482,13 +484,13 @@ type ExperienceTab = 'projects' | 'opensource' | 'work' | 'activities';
 const experienceTabs: {
   id: ExperienceTab;
   label: Localized;
-  icon: typeof Briefcase;
+  icon: LucideIcon | IconType;
   soft: string;
   ink: string;
   soon?: boolean;
 }[] = [
   { id: 'projects', label: { en: 'Projects', th: 'โปรเจกต์' }, icon: FolderGit2, soft: 'bg-g-blue-soft', ink: 'text-g-blue-ink' },
-  { id: 'opensource', label: { en: 'Open Source', th: 'โอเพนซอร์ส' }, icon: Github, soft: 'bg-g-red-soft', ink: 'text-g-red-ink' },
+  { id: 'opensource', label: { en: 'Open Source', th: 'โอเพนซอร์ส' }, icon: SiGithub, soft: 'bg-g-red-soft', ink: 'text-g-red-ink' },
   { id: 'work', label: { en: 'Work', th: 'การทำงาน' }, icon: Briefcase, soft: 'bg-g-green-soft', ink: 'text-g-green-ink' },
   {
     id: 'activities',

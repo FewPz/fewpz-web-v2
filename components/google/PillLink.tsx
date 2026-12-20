@@ -1,9 +1,10 @@
 import type { LucideIcon } from 'lucide-react'
+import type { IconType } from 'react-icons'
 import { cn } from '@/lib/utils'
 
 interface PillLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   /** Leading icon; defaults to a small dot that turns blue on hover */
-  icon?: LucideIcon
+  icon?: LucideIcon | IconType
   /** Stretch to the full width of the container */
   block?: boolean
 }

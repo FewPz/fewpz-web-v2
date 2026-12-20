@@ -12,7 +12,8 @@ import GoogleCard from '@/components/google/GoogleCard';
 import GoogleDots from '@/components/google/GoogleDots';
 import { useI18n, type Locale } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
-import { ArrowUpRight, Github } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { SiGithub } from 'react-icons/si';
 import { motion } from 'motion/react';
 
 interface ContributionData {
@@ -143,7 +144,7 @@ export default function GitHubContributions() {
       <GoogleCard strip="none" className="p-6 sm:p-8">
         <div className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
           <div className="flex items-center gap-3">
-            <Github className="size-8 shrink-0 text-foreground" />
+            <SiGithub className="size-8 shrink-0 text-foreground" />
             <div>
               <h3 className="text-lg font-semibold leading-tight text-foreground">
                 {t({ en: 'GitHub Activity', th: 'กิจกรรมบน GitHub' })}

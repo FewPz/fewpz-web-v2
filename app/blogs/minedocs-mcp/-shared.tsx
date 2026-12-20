@@ -101,7 +101,7 @@ export const DIAGRAMS: Record<Locale, Record<'OVERVIEW' | 'CLASS_PIPELINE' | 'AG
   th: {
     OVERVIEW: `
 flowchart LR
-  dev["Developer"]:::muted --> ai["AI Assistant<br/><small>Claude · Cursor · Codex</small>"]:::blue
+  dev["Developer"]:::muted --> ai["AI Assistant<br/>Claude · Cursor · Codex"]:::blue
   ai -- "MCP" --> md["MineDocs MCP"]:::red
   md --> jd["PaperMC Javadocs"]:::yellow
   jd -. "ข้อมูล API ของจริง" .-> ai`,
@@ -133,7 +133,7 @@ flowchart TB
   en: {
     OVERVIEW: `
 flowchart LR
-  dev["Developer"]:::muted --> ai["AI Assistant<br/><small>Claude · Cursor · Codex</small>"]:::blue
+  dev["Developer"]:::muted --> ai["AI Assistant<br/>Claude · Cursor · Codex"]:::blue
   ai -- "MCP" --> md["MineDocs MCP"]:::red
   md --> jd["PaperMC Javadocs"]:::yellow
   jd -. "the real API docs" .-> ai`,

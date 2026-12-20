@@ -10,7 +10,6 @@ import {
   Headphones,
   House,
   Languages,
-  Linkedin,
   Mail,
   Moon,
   Newspaper,
@@ -22,6 +21,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
+import { FaLinkedin } from 'react-icons/fa';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import LogoMark from '@/components/google/LogoMark';
 import { blogPosts } from '@/lib/blog-posts';
@@ -49,7 +49,7 @@ const sections: { id: string; label: Localized; icon: LucideIcon; color: GoogleC
 
 const links: { label: string; href: string; icon: LucideIcon | typeof SiGithub; color: GoogleColor }[] = [
   { label: 'GitHub', href: 'https://github.com/FewPz', icon: SiGithub, color: 'blue' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/pfewpz/', icon: Linkedin, color: 'red' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/pfewpz/', icon: FaLinkedin, color: 'red' },
   { label: 'Email', href: `mailto:${EMAIL}`, icon: Mail, color: 'green' },
 ];
 

@@ -6,7 +6,8 @@ import PillLink from '@/components/google/PillLink';
 import { colorAt, rgba } from '@/lib/google-colors';
 import { useI18n } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
-import { ArrowUpRight, Star, GitFork, Github } from 'lucide-react';
+import { ArrowUpRight, Star, GitFork } from 'lucide-react';
+import { SiGithub } from 'react-icons/si';
 import { motion } from 'motion/react';
 
 interface GitHubRepo {
@@ -218,7 +219,7 @@ export default function OpenSourceProjects() {
             viewport={{ once: true }}
             className="mt-12 text-center"
           >
-            <PillLink href="https://github.com/FewPz" target="_blank" rel="noopener noreferrer" icon={Github}>
+            <PillLink href="https://github.com/FewPz" target="_blank" rel="noopener noreferrer" icon={SiGithub}>
               {t({ en: 'View all repositories', th: 'ดู repository ทั้งหมด' })}
               <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover/pill:-translate-y-0.5 group-hover/pill:translate-x-0.5" />
             </PillLink>

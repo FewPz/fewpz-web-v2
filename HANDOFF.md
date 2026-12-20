@@ -1,84 +1,100 @@
-# Handoff: Japanese font + lyric polish in "What I'm Listening To"
+# Handoff: Dark mode shipped; Ctrl+K command palette parked
 
-**Generated**: 2026-10-10 18:34
+**Generated**: 2026-10-10 18:56
 **Branch**: master (in sync with origin/master)
-**Status**: Ready for Review. All work is committed and pushed in `ad103c1`.
+**Status**: Ready for Review. Dark mode is committed and pushed. The command palette is committed, but on purpose it isn't mounted anywhere.
 
 ## Goal
 
-Polish the Spotify listening section: support Japanese glyphs, fix lyric text that showed up letter-spaced ("เ ร า ม ี"), and make the lyric block look like the other cards in the section.
+Add extras to the portfolio. The user picked a **Ctrl+K command palette**, then asked for **dark mode**. After that they said to turn off Ctrl+K for now and ship only dark mode ("ปิดค้นหาแบบ ctrl+k ไปก่อน เอาแค่ dark mode ขึ้นไปก่อน").
 
 ## Completed
 
-- [x] Added **Noto Sans JP** as the Japanese fallback: Google Fonts URL in `app/__root.tsx`, `--font-sans` and `--font-google-sans` in `app/globals.css`, and the inline stack in `components/blog/BlogDiagram.tsx`.
-- [x] Root-caused the "spread out" Thai lyrics. The LRCLIB data itself contains spaces between Thai letters; the font is not the cause. Fixed with `collapseSpacedThai()` in `lib/lyrics.ts`, applied to synced lines and `plainLyrics`. This fixes both the section card and the floating widget.
-- [x] Rewrote `LyricQuote` in `components/sections/ListeningSection.tsx` to match the card style: `border-t` divider, then `CardLabel` (yellow dot, "LYRICS", `Mic2` icon as meta), then plain non-italic lines that fade in one after another.
-- [x] Verified on localhost:3000 in Chrome. `/api/spotify/listening` returns `["Celebration","เรามี good energy"]` and the section renders it correctly. `tsc --noEmit` reports no errors.
+- [x] **Dark mode** (`05a5ad6`):
+  - Google-style dark tokens on `.dark` in `app/globals.css`, using `@custom-variant dark`.
+  - Inline head script so the page paints in the right theme from the start, with no flash.
+  - Sun/moon toggle in the desktop navbar pill, and a "Light/Dark" tab in the mobile bottom bar.
+  - A circular View Transition that grows out of the button.
+  - Hardcoded `bg-white` replaced by `bg-card` or `bg-background`.
+  - Near-black skill icons use `light-dark()`.
+  - `pnpm build` and `tsc` passed.
+  - Verified in Chrome: hero, About, Experience, Skills, GitHub graph, Listening, blog post.
+- [x] **Command palette code** (`daf7ac2`, committed by the user): `components/CommandPalette.tsx`, `components/ui/command.tsx`, the `cmdk` dependency, and `lib/tools.ts`. `app/tools/index.tsx` now imports `TOOLS` from there. The section also gained `id="listening"`. Tested working in Chrome before it was unwired.
 
 ## Not Yet Done
 
-- [ ] Nothing required. Optional: if the user asks, restyle the "Live Lyrics" full-screen modal in `components/SpotifyNowPlaying.tsx` (`LyricsModal`). It was never requested.
-- [ ] Optional: confirm the production host has `SPOTIFY_REFRESH_TOKEN` with the `user-top-read` and `user-read-recently-played` scopes. Without it the listening section hides itself. This carries over from the previous handoff and is unverified.
+- [ ] **Re-enable the palette when the user asks.** See "Resume Instructions". It is not mounted and has no navbar button.
+- [ ] The mermaid diagram in `components/blog/BlogDiagram.tsx` has light colors hardcoded (`#FFFFFF`, `#E8F0FE`, …), so it stays light in dark mode. Not checked visually.
+- [ ] Not reviewed for dark mode yet: `/tools`, `/qr`, `/urldecoder`, `/mc`, `/color`, `/event`, `/archive`, `/trade-gold`, `TiltedCard` tooltip, `review-year-2025` polaroids. They use tokens where they can, but some colors are hardcoded.
+- [ ] `HANDOFF.md` was committed in `daf7ac2`. Ask the user before committing this updated version.
 
 ## Failed Approaches (Don't Repeat These)
 
-- **Treating the spread-out text as a font problem.** I compared Thai glyph advance widths with fontTools: Google Sans and Bai Jamjuree are almost the same (e.g. ร 0.46 vs 0.51 em). I also rendered both fonts in-page and saw no spacing. The real cause is the data (`"เ ร า ม ี good energy"` comes from LRCLIB). Forcing `font-family: 'Bai Jamjuree'` and `letterSpacing: 0` on the quote and widget did nothing useful, so it was reverted.
-- **Colourful, decorative lyric box** (blue/red/yellow/green rail, tinted card, big serif quote mark, blue glow). The user said it looked odd ("มันแปลกๆ") and asked that it match the song cards. Keep it plain and consistent with `CardLabel` and `GoogleCard`.
-- **Looking for a "Google Sans JP"**: it doesn't exist. `fonts.googleapis.com/css2?family=Google+Sans+JP` returns 400. Google Sans has no kana or kanji, and Google Sans Flex has neither Japanese nor Thai. Noto Sans JP is the right fallback.
+- **`npx shadcn@latest add command` added bogus dependencies.** It imported `cn` from the npm package `"cn"` and installed `cn` and `radix-ui`. Fixed by changing the import to `@/lib/utils` and running `pnpm remove cn radix-ui`. Check `package.json` after any future `shadcn add`.
+- **cmdk's default fuzzy filter**: typing "language" + Enter opened the Minecraft blog post, because the letters were spread through its title. Replaced it with a custom `filter`: every search word must be a substring of the keywords, and prefix matches score 1 vs 0.5.
+- **The palette overflowed horizontally.** Long blog titles widened `DialogContent`, which is a `grid`, and clipped "Esc" and the footer. Fixed with `flex flex-col` on `DialogContent` and `min-w-0` on `Command`.
+- **Installing packages while `pnpm dev` runs breaks the running server**: `Cannot find module '@tanstack/history' imported from …/@tanstack+start-server-core_<hash>/…`. pnpm renamed the hashed folder. Restart the dev server; nothing is wrong with the code.
 
 ## Key Decisions
 
 | Decision | Rationale |
 |----------|-----------|
-| Noto Sans JP goes after Bai Jamjuree in the stack | Latin keeps Google Sans, Thai keeps Google Sans/Bai Jamjuree, and only CJK falls through to Noto. |
-| Clean the lyric text on the server (`lib/lyrics.ts`), not with CSS | The spaces are real characters. Fixing them at parse time fixes every consumer (section quote, widget, modal). |
-| Only collapse runs of **3+** single Thai characters | Normal Thai with a space between phrases ("ก็ เธอ ไง") stays untouched. |
-| No `ja` locale added | Not requested. Locales are still `'en' \| 'th'` in `lib/i18n.tsx`. |
+| Theme stored in `localStorage` (`theme`) plus an inline script, not a cookie/SSR like locale | Simplest no-flash approach. `<html suppressHydrationWarning>` because the class differs from SSR. |
+| No saved choice → follow OS `prefers-color-scheme`, and react live to OS changes | Respects the visitor's setting until they pick one. |
+| `useTheme()` starts as `'light'` and corrects after mount | Avoids hydration mismatch in the toggle icon. |
+| Mobile bottom bar: About / Work / Blog / Theme / Language | With the palette removed, mobile needed its own theme toggle. Max 5 tabs. |
+| Palette kept in the repo but unmounted | The user wants it later. Only `app/__root.tsx` and `components/Navbar.tsx` wiring was removed. |
+| Mermaid diagram left light | Hardcoded theme config. Fix separately if wanted. |
 
 ## Files to Know
 
 | File | Why It Matters |
 |------|----------------|
-| `lib/lyrics.ts` | LRCLIB fetch, LRC parsing, `collapseSpacedThai`, in-memory cache (10 min hit / 1 h 404 / 30 s error) |
-| `app/api/spotify/listening.ts` | Builds `nowPlaying` and `tracks[]`. `pickQuote()` chooses 2 lines (the most repeated line plus the one after it). |
-| `components/sections/ListeningSection.tsx` | Section UI: `CardLabel`, the player card, `LyricQuote`, `TopTracks`, the artists card |
-| `components/SpotifyNowPlaying.tsx` | Floating widget, mini lyric preview, and the `LyricsModal` full-screen live lyrics |
-| `app/__root.tsx` / `app/globals.css` | Google Fonts link and font-stack tokens |
+| `lib/theme.tsx` | `themeInitScript`, `setTheme(theme, origin?)`, `useTheme()` |
+| `app/globals.css` | `@custom-variant dark`, `.dark { … }` tokens, `::view-transition-*` reset |
+| `app/__root.tsx` | Inline theme `<script>` in `<head>`, `suppressHydrationWarning` |
+| `components/Navbar.tsx` | `ThemeToggle` (desktop) and `MobileThemeToggle` |
+| `components/CommandPalette.tsx` | Parked palette: `openCommandPalette()`, groups Navigate / Blog posts / Tools / Actions / Links |
+| `lib/tools.ts` | Shared `TOOLS` list (used by `/tools` and the palette) |
 
 ## Code Context
 
 ```ts
-// lib/lyrics.ts
-export function collapseSpacedThai(text: string): string {
-  return text.replace(/(?<=^|\s)[฀-๿](?: [฀-๿](?=$|\s)){2,}/gm, (run) => run.replace(/ /g, ""));
-}
-// "เ ร า ม ี good energy" -> "เรามี good energy"
-// "อยากจะไปกับเธอ ทุกที่"  -> unchanged
+// lib/theme.tsx
+export type Theme = 'light' | 'dark'
+export const themeInitScript: string            // inline <head> script
+export function setTheme(theme: Theme, origin?: { x: number; y: number }): void
+export function useTheme(): { theme: Theme; toggle: (origin?: { x: number; y: number }) => void }
+// toggles fire window 'themechange' so every useTheme() instance stays in sync
 ```
 
-```tsx
-// components/sections/ListeningSection.tsx
-function LyricQuote({ lines }: { lines: string[] }) // rendered as <LyricQuote key={track.trackId} lines={track.quote} />
+```ts
+// components/CommandPalette.tsx
+export function openCommandPalette(): void      // dispatches window 'command-palette:open'
+export default function CommandPalette()        // also binds Ctrl/⌘+K itself
 ```
 
-```jsonc
-// GET /api/spotify/listening (10 s server cache)
-{ "nowPlaying": { "title": "Celebration", "quote": ["Celebration", "เรามี good energy"], ... } | null,
-  "tracks": [{ "trackId": "...", "title": "...", "quote": string[] | null, "playCount": 2 }],
-  "tracksRange": "week" | "recent" | "month", "artists": [...], "fetchedAt": 0 }
+Dark-only brand colours use CSS `light-dark()`. It needs `color-scheme`, which `.dark` sets:
+```ts
+{ name: 'Next.js', icon: SiNextdotjs, color: 'light-dark(#000000, #FFFFFF)' }
 ```
 
 ## Resume Instructions
 
-1. `pnpm dev`, then open http://localhost:3000 and scroll to "What I'm Listening To".
-   - Expected: below the player controls there's a thin divider, then "● LYRICS", then 2 plain lines. Thai shows no letter gaps.
-   - If there's no lyric block: that track has no LRCLIB lyrics (`quote: null`). This is normal.
-2. Check the data directly: `curl -s localhost:3000/api/spotify/listening` and look for spaced Thai in `quote`.
-   - If spaced Thai still appears: the dev server may be holding a stale `lyricCache`. Restart `pnpm dev`.
-3. Run `npx tsc --noEmit`. Expected: no output.
+**To re-enable the palette**, which was removed in `05a5ad6`:
+1. `app/__root.tsx`: `import CommandPalette from '@/components/CommandPalette'`, then render `<CommandPalette />` right after `<Navbar />` inside `LocaleProvider`. It needs i18n and the router.
+2. `components/Navbar.tsx`: add a `SearchButton` that calls `openCommandPalette()` and shows a `⌘K` / `Ctrl K` kbd. Detect the platform in `useEffect` to avoid a hydration mismatch. Put it before `<ThemeToggle className="mr-1" />` in the desktop pill.
+   - Mobile: the bottom bar already has 5 tabs. Decide with the user before adding a 6th.
+3. `pnpm dev`, then press Ctrl+K on `/`.
+   - Expected: a dialog with a 4-colour strip and Navigate/Blog posts/Tools/Actions/Links. "language" + Enter switches the locale.
+   - If Ctrl+K does nothing right after load: the page wasn't hydrated yet. Wait a few seconds and retry.
+
+**To check dark mode:** `pnpm dev`, click the sun icon in the navbar.
+- Expected: a dark circle grows from the button, and the choice survives a reload with no white flash.
 
 ## Warnings
 
-- LRCLIB sometimes returns `503 ServerOverloaded`. `lib/lyrics.ts` caches that as null for 30 s, so lyrics can disappear for a short time. This is not a bug in the UI.
-- The project is now **TanStack Start + Vite** (`app/__root.tsx`, `routeTree.gen.ts`, `vite dev`), not Next.js, even though `CLAUDE.md` still says Next.js App Router. Trust the code.
-- The user writes in Thai and English mixed together. Reply in the same language they use.
+- `CLAUDE.md` still describes Next.js. The app is **TanStack Start + Vite** (`app/__root.tsx`, `routeTree.gen.ts`, `vite dev`).
+- The user often commits and pushes themselves. Don't commit or push without asking. A commit attempt this session was rejected and the user did it their own way.
+- The user writes Thai and English mixed together. Reply in the same language they use.
+- `localStorage` is per-origin, so a test server on :3001 does not share the theme with :3000. The `locale` cookie *is* shared across ports.
