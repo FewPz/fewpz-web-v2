@@ -1,10 +1,11 @@
-import { useState, type AnchorHTMLAttributes, type ReactNode } from 'react'
+import { useMemo, useState, type AnchorHTMLAttributes, type ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { Check, Copy, Lightbulb } from 'lucide-react'
 import Reveal from '@/components/blog/Reveal'
 import ColorDashes from '@/components/google/ColorDashes'
 import GoogleCard from '@/components/google/GoogleCard'
 import { colorAt, colorClasses, type GoogleColor } from '@/lib/google-colors'
+import { highlightCode } from '@/lib/highlight'
 import { cn } from '@/lib/utils'
 
 /*
@@ -235,10 +236,11 @@ export function Code({ children }: { children: ReactNode }) {
   )
 }
 
-/** Code or diagram block with a language label and a copy button. */
+/** Code block with a language label, a copy button and syntax colours for the bundled languages. */
 export function BlogCode({ code, language = 'text' }: { code: string; language?: string }) {
   const [copied, setCopied] = useState(false)
   const text = code.replace(/^\n+|\s+$/g, '')
+  const lines = useMemo(() => highlightCode(text, language), [text, language])
 
   const copy = async () => {
     try {
@@ -267,8 +269,26 @@ export function BlogCode({ code, language = 'text' }: { code: string; language?:
           {copied ? 'Copied' : 'Copy'}
         </button>
       </div>
-      <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed text-foreground sm:p-5 sm:text-sm">
-        <code>{text}</code>
+      <pre
+        className={cn(
+          'overflow-x-auto p-4 font-mono text-[13px] leading-relaxed text-foreground sm:p-5 sm:text-sm',
+          lines && 'shiki-code',
+        )}
+      >
+        <code>
+          {lines
+            ? lines.map((line, i) => (
+                <span key={i}>
+                  {line.map((token, j) => (
+                    <span key={j} style={token.style}>
+                      {token.content}
+                    </span>
+                  ))}
+                  {i < lines.length - 1 && '\n'}
+                </span>
+              ))
+            : text}
+        </code>
       </pre>
     </div>
   )

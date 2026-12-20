@@ -11,6 +11,8 @@ import MemphisEdges from '@/components/decor/MemphisEdges'
 import ColorDashes from '@/components/google/ColorDashes'
 import { PillDot, pillClassName } from '@/components/google/PillLink'
 import { LocaleProvider, getInitialLocale, useI18n } from '@/lib/i18n'
+import { siteMeta } from '@/lib/seo'
+import { SITE_DESCRIPTION, SITE_NAME } from '@/lib/site'
 import { themeInitScript } from '@/lib/theme'
 
 export const Route = createRootRoute({
@@ -20,8 +22,9 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Peeranat Matsor - FewPz' },
-      { name: 'description', content: 'Portfolio of Fewpz - Full-stack Developer based in Bangkok, Thailand' },
+      { title: SITE_NAME },
+      { name: 'description', content: SITE_DESCRIPTION },
+      ...siteMeta(),
     ],
     links: [
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },

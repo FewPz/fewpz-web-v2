@@ -1,10 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { blogPostHead } from '@/lib/seo'
 import ChatInterface from '@/components/ChatInterface'
 import BlogPostLayout from '@/components/blog/BlogPostLayout'
 import Reveal from '@/components/blog/Reveal'
 import { BlogParagraph, BlogSection } from '@/components/blog/blocks'
 
 export const Route = createFileRoute('/blogs/itkmitl-review-2026/')({
+  head: () => blogPostHead('/blogs/itkmitl-review-2026'),
   component: ITKMITLReview2026,
 })
 

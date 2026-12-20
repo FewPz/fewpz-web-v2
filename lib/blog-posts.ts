@@ -1,6 +1,10 @@
 import type { Locale, Text } from '@/lib/i18n'
 
-export type BlogPath = '/blogs/minedocs-mcp' | '/blogs/itkmitl-review-2026' | '/blogs/review-year-2025'
+export type BlogPath =
+  | '/blogs/papermc-hotswap'
+  | '/blogs/minedocs-mcp'
+  | '/blogs/itkmitl-review-2026'
+  | '/blogs/review-year-2025'
 
 export interface BlogPost {
   to: BlogPath
@@ -20,6 +24,22 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    to: '/blogs/papermc-hotswap',
+    title: {
+      th: 'Hot Reload ใน Minecraft มีจริงไหม? ลองทำ Paper Plugin แบบไม่ต้อง Restart Server',
+      en: 'Is There Hot Reload in Minecraft? Building Paper Plugins Without Restarting the Server',
+    },
+    description: {
+      th: 'แก้โค้ด Java แล้วกลับเข้าเกมไปลองต่อได้เลย ด้วย JVM HotSwap, IntelliJ IDEA และ Gradle พร้อมเล่าว่าอะไรทำได้ อะไรยังต้อง Restart',
+      en: 'Edit Java code and jump straight back into the game with JVM HotSwap, IntelliJ IDEA and Gradle, plus what still needs a restart.',
+    },
+    langs: ['th', 'en'],
+    date: '2026-12-20',
+    readMinutes: 15,
+    tags: ['Minecraft', 'PaperMC', 'Java', 'HotSwap'],
+    featured: true,
+  },
   {
     to: '/blogs/minedocs-mcp',
     title: {
@@ -73,4 +93,9 @@ export function getBlogPost(to: BlogPath): BlogPost {
 /** The language to show a post in: the visitor's, if the post has it. */
 export function postLocale(post: BlogPost, locale: Locale): Locale {
   return post.langs.includes(locale) ? locale : post.langs[0]
+}
+
+/** The language for share cards and meta tags: English when the post has it, otherwise its own language. */
+export function shareLocale(post: BlogPost): Locale {
+  return postLocale(post, 'en')
 }

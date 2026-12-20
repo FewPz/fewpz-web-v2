@@ -26,6 +26,9 @@
 # tanstack start
 /.tanstack
 
+# generated Open Graph images (scripts/generate-og.mjs)
+/public/og
+
 # misc
 .DS_Store
 *.pem

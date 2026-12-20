@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { blogPostHead } from '@/lib/seo';
 import { motion } from 'motion/react';
 import { useState, useEffect, useMemo } from 'react';
 import BlurText from '@/components/BlurText';
@@ -78,6 +79,7 @@ function Polaroid({
 }
 
 export const Route = createFileRoute('/blogs/review-year-2025/')({
+  head: () => blogPostHead('/blogs/review-year-2025'),
   component: ReviewYear2025Page,
 })
 

@@ -26,6 +26,7 @@ import { Route as ApiSpotifyLyricsRouteImport } from './api/spotify/lyrics'
 import { Route as ApiSpotifyNowPlayingRouteImport } from './api/spotify/now-playing'
 import { Route as BlogsItkmitlReview2026IndexRouteImport } from './blogs/itkmitl-review-2026/index'
 import { Route as BlogsMinedocsMcpIndexRouteImport } from './blogs/minedocs-mcp/index'
+import { Route as BlogsPapermcHotswapIndexRouteImport } from './blogs/papermc-hotswap/index'
 import { Route as BlogsReviewYear2025IndexRouteImport } from './blogs/review-year-2025/index'
 
 const IndexRoute = IndexRouteImport.update({
@@ -114,6 +115,12 @@ const BlogsMinedocsMcpIndexRoute = BlogsMinedocsMcpIndexRouteImport.update({
   path: '/blogs/minedocs-mcp/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogsPapermcHotswapIndexRoute =
+  BlogsPapermcHotswapIndexRouteImport.update({
+    id: '/blogs/papermc-hotswap/',
+    path: '/blogs/papermc-hotswap/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogsReviewYear2025IndexRoute =
   BlogsReviewYear2025IndexRouteImport.update({
     id: '/blogs/review-year-2025/',
@@ -139,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/api/spotify/now-playing': typeof ApiSpotifyNowPlayingRoute
   '/blogs/itkmitl-review-2026/': typeof BlogsItkmitlReview2026IndexRoute
   '/blogs/minedocs-mcp/': typeof BlogsMinedocsMcpIndexRoute
+  '/blogs/papermc-hotswap/': typeof BlogsPapermcHotswapIndexRoute
   '/blogs/review-year-2025/': typeof BlogsReviewYear2025IndexRoute
 }
 export interface FileRoutesByTo {
@@ -159,6 +167,7 @@ export interface FileRoutesByTo {
   '/api/spotify/now-playing': typeof ApiSpotifyNowPlayingRoute
   '/blogs/itkmitl-review-2026': typeof BlogsItkmitlReview2026IndexRoute
   '/blogs/minedocs-mcp': typeof BlogsMinedocsMcpIndexRoute
+  '/blogs/papermc-hotswap': typeof BlogsPapermcHotswapIndexRoute
   '/blogs/review-year-2025': typeof BlogsReviewYear2025IndexRoute
 }
 export interface FileRoutesById {
@@ -180,6 +189,7 @@ export interface FileRoutesById {
   '/api/spotify/now-playing': typeof ApiSpotifyNowPlayingRoute
   '/blogs/itkmitl-review-2026/': typeof BlogsItkmitlReview2026IndexRoute
   '/blogs/minedocs-mcp/': typeof BlogsMinedocsMcpIndexRoute
+  '/blogs/papermc-hotswap/': typeof BlogsPapermcHotswapIndexRoute
   '/blogs/review-year-2025/': typeof BlogsReviewYear2025IndexRoute
 }
 export interface FileRouteTypes {
@@ -202,6 +212,7 @@ export interface FileRouteTypes {
     | '/api/spotify/now-playing'
     | '/blogs/itkmitl-review-2026/'
     | '/blogs/minedocs-mcp/'
+    | '/blogs/papermc-hotswap/'
     | '/blogs/review-year-2025/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -222,6 +233,7 @@ export interface FileRouteTypes {
     | '/api/spotify/now-playing'
     | '/blogs/itkmitl-review-2026'
     | '/blogs/minedocs-mcp'
+    | '/blogs/papermc-hotswap'
     | '/blogs/review-year-2025'
   id:
     | '__root__'
@@ -242,6 +254,7 @@ export interface FileRouteTypes {
     | '/api/spotify/now-playing'
     | '/blogs/itkmitl-review-2026/'
     | '/blogs/minedocs-mcp/'
+    | '/blogs/papermc-hotswap/'
     | '/blogs/review-year-2025/'
   fileRoutesById: FileRoutesById
 }
@@ -263,6 +276,7 @@ export interface RootRouteChildren {
   ApiSpotifyNowPlayingRoute: typeof ApiSpotifyNowPlayingRoute
   BlogsItkmitlReview2026IndexRoute: typeof BlogsItkmitlReview2026IndexRoute
   BlogsMinedocsMcpIndexRoute: typeof BlogsMinedocsMcpIndexRoute
+  BlogsPapermcHotswapIndexRoute: typeof BlogsPapermcHotswapIndexRoute
   BlogsReviewYear2025IndexRoute: typeof BlogsReviewYear2025IndexRoute
 }
 
@@ -387,6 +401,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogsMinedocsMcpIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blogs/papermc-hotswap/': {
+      id: '/blogs/papermc-hotswap/'
+      path: '/blogs/papermc-hotswap'
+      fullPath: '/blogs/papermc-hotswap/'
+      preLoaderRoute: typeof BlogsPapermcHotswapIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blogs/review-year-2025/': {
       id: '/blogs/review-year-2025/'
       path: '/blogs/review-year-2025'
@@ -415,6 +436,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSpotifyNowPlayingRoute: ApiSpotifyNowPlayingRoute,
   BlogsItkmitlReview2026IndexRoute: BlogsItkmitlReview2026IndexRoute,
   BlogsMinedocsMcpIndexRoute: BlogsMinedocsMcpIndexRoute,
+  BlogsPapermcHotswapIndexRoute: BlogsPapermcHotswapIndexRoute,
   BlogsReviewYear2025IndexRoute: BlogsReviewYear2025IndexRoute,
 }
 export const routeTree = rootRouteImport

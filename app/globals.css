@@ -331,3 +331,15 @@ html {
   outline: 3px solid #FFD700;
   outline-offset: 2px;
 }
+/* Syntax colours for blog code blocks (lib/highlight.ts): each token carries both themes as variables */
+.shiki-code span[style] {
+  color: var(--shiki-light);
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+}
+
+.dark .shiki-code span[style] {
+  color: var(--shiki-dark);
+  font-style: var(--shiki-dark-font-style);
+  font-weight: var(--shiki-dark-font-weight);
+}
